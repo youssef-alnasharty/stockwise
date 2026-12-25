@@ -2,6 +2,10 @@
 
 StockWise is an offline retail analytics workspace for investigating stockout flags, comparing sales forecasts and testing replenishment assumptions. It combines a Python and DuckDB pipeline, a React application and a Power BI report.
 
+**[Live demo](https://youssef-alnasharty.github.io/stockwise/)** · [Overview](https://youssef-alnasharty.github.io/stockwise/#overview) · [Model monitoring](https://youssef-alnasharty.github.io/stockwise/#monitoring) · [Scenario simulator](https://youssef-alnasharty.github.io/stockwise/#simulator)
+
+[![Verify StockWise](https://github.com/youssef-alnasharty/stockwise/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/youssef-alnasharty/stockwise/actions/workflows/ci.yml)
+
 ![StockWise 3.1 inventory overview with availability indicators and a case to investigate](docs/images/overview.png)
 
 ## Project overview
@@ -114,7 +118,7 @@ Open `publish/index.html` directly or serve the approved folder locally from the
 python -m http.server 8000 --bind 127.0.0.1 --directory publish
 ```
 
-Visit [localhost](http://127.0.0.1:8000/). For development, use Node 24 and the checked-in snapshots.
+Visit `http://127.0.0.1:8000/`. For development, use Node 24 and the checked-in snapshots.
 
 ```sh
 cd frontend
