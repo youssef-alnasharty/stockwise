@@ -1,0 +1,84 @@
+{
+  "status": "design_only",
+  "version": "0.1",
+  "split": "train",
+  "eval_locked": true,
+  "seed": 26062026,
+  "time_basis": "released calendar, previous day close",
+  "hours_start": 6,
+  "hours_end_exclusive": 22,
+  "primary_horizon_days": 1,
+  "secondary_frozen_horizon_days": 7,
+  "folds": [
+    {
+      "id": 1,
+      "train_start": "2024-03-28",
+      "train_end": "2024-06-04",
+      "validation_start": "2024-06-05",
+      "validation_end": "2024-06-11"
+    },
+    {
+      "id": 2,
+      "train_start": "2024-03-28",
+      "train_end": "2024-06-11",
+      "validation_start": "2024-06-12",
+      "validation_end": "2024-06-18"
+    },
+    {
+      "id": 3,
+      "train_start": "2024-03-28",
+      "train_end": "2024-06-18",
+      "validation_start": "2024-06-19",
+      "validation_end": "2024-06-25"
+    }
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "baselines": [
+    "same_weekday_lag7",
+    "trailing_7_mean",
+    "last_4_same_weekday_median"
+  ],
+  "masks": {
+    "types": [
+      "suffix",
+      "interior_block"
+    ],
+    "lengths": [
+      2,
+      4,
+      8
+    ],
+    "allow_true_flags": false
+  },
+  "scenarios": {
+    "status": "illustrative_normalized_cost_only",
+    "time_step": "day",
+    "lifetimes_days": [
+      1,
+      2,
+      3
+    ],
+    "lead_times_days": [
+      1,
+      2
+    ],
+    "shortage_penalty": [
+      1,
+      2,
+      5
+    ],
+    "disposal_penalty": [
+      0.5,
+      1,
+      2
+    ],
+    "holding_per_night": 0.1,
+    "order_cost_per_normalized_quantity": 0,
+    "opening_balance": "zero with shared warm-up",
+    "real_orders": false
+  }
+}

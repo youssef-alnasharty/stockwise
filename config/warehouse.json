@@ -1,0 +1,16 @@
+{
+  "historical_version": "222e315b8560c61a741ba37dbea27cb7ba3410ec4131b5e1ccda83eb477c27fd",
+  "public_version": "9e07f746434814ea345da3a55053f736f2bd39b3dca1ab9cba7cbd47a78ec404",
+  "hashes": {
+    "dim_date": "e5864c498ccf569f8453bb8cc3914833034aca7df709b014004bfd344d18aa22",
+    "dim_product": "bb3da65206d37181fba80b0bfce584606b2ab361c2c08d76adc2405b67c5cf10",
+    "dim_store": "d2f1dcefa4401916df0d9883c20fc8c0d38b7c59145a6070b566990b09fdf215",
+    "keys": "749fb4d5c1fa33d99b29fe79082576f6356afd08c069b96e7112a49c55e3ecee",
+    "mart_city_day": "1b0a5b443a3bf738734e0aeef9aa4328aea98117bcf226f2d27d1bc95a7f9040",
+    "mart_city_hour": "cb5c2b09c08c39eb057b5dce82313f91babb541516ca9dee12e21b4d3217fd3f",
+    "mart_coverage": "a833c7cb39ad9f628c6caf472f5b2e544e4dca1ed312e406683ff58ee2386b2b",
+    "mart_review": "ee55e835a37b939255b4ceef55ae7d2fa66326a033cccafedfb3854b353cc3b8",
+    "mart_sensitivity": "291e45a8bc09672ab7523a4ac9d855efcaa463324dfd39f965fb132e27c19ce6",
+    "parts": "fae83f46ad6fe0ca1164c3da8f4d03a1622009a72f6e1139a5fb7c991515785c"
+  }
+}

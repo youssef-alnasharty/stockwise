@@ -1,0 +1,4 @@
+# Preserve release bytes, including signed CSVs, manifests and the HTML bundle.
+* -text
+*.png binary
+*.jpg binary

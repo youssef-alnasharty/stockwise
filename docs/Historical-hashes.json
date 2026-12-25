@@ -1,0 +1,10 @@
+{
+  "stores.csv": "d2f1dcefa4401916df0d9883c20fc8c0d38b7c59145a6070b566990b09fdf215",
+  "calendar.csv": "e5864c498ccf569f8453bb8cc3914833034aca7df709b014004bfd344d18aa22",
+  "products.csv": "bb3da65206d37181fba80b0bfce584606b2ab361c2c08d76adc2405b67c5cf10",
+  "FactDaily.parquet": "cf48f8d271103f6f81b39b7b527652f6a5f2f45d60c95dd04390e4fa6eec20a5",
+  "city_hour.csv": "cb5c2b09c08c39eb057b5dce82313f91babb541516ca9dee12e21b4d3217fd3f",
+  "review.csv": "9793cbdbe52abe65feecb623ae4e8f6948139706cfa6686e2ea45c6a993ffacd",
+  "weekly.csv": "a90923fdf8dcefa1cabb498d3bf1893d5d8bb22a1eba3af7d37427f8f7abdb94",
+  "sensitivity.csv": "291e45a8bc09672ab7523a4ac9d855efcaa463324dfd39f965fb132e27c19ce6"
+}

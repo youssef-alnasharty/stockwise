@@ -1,0 +1,49 @@
+{
+  "version": "P4.1",
+  "cutoff": "2024-06-25",
+  "seed": 26062026,
+  "panel": "bee69463c2ccaecedda718849d863f3dccba60ddacafc4db6ec9c3f24ed10a4f",
+  "policies": [
+    "MA7",
+    "Lag7",
+    "Fixed",
+    "Buffer",
+    "Quantile",
+    "Status"
+  ],
+  "paths": [
+    "observed",
+    "extra25",
+    "volatile",
+    "spike",
+    "mask50",
+    "delay",
+    "opening",
+    "holding",
+    "terminal",
+    "ordering"
+  ],
+  "base": {
+    "life": 2,
+    "lead": 1,
+    "shortage": 2,
+    "waste": 1,
+    "holding": 0.1
+  },
+  "stress": {
+    "extra25": "add 25% of prior week mean on affected days",
+    "volatile": "50% or 150%, independent seeded signs",
+    "spike": "3x on day 10",
+    "mask50": "clear days report half to forecaster only",
+    "delay": "two extra transit days for day 8 receipt",
+    "opening": "inject two prior-week means on first scored morning",
+    "holding": 0.5,
+    "terminal": 1,
+    "ordering": 0.2
+  },
+  "challenger": {
+    "69": "eeb6bac212dba39d631dba248ffc1d3a762cc9f3f607b2479923c5fc746ee1f3",
+    "76": "532307a49ec833fad08b917a493a1e80e84e79f2e74911d1847b763ff154e34a",
+    "83": "b10f769a5dea23a3aacfe1149a62208d30fe3adddc5a6581cdfe64a1f3f267b8"
+  }
+}

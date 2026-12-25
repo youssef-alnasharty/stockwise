@@ -1,0 +1,1639 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"HistoricalFolder\", \"DimCity\", \"DimDate\", \"DimStore\", \"DimProduct\", \"FactDaily\", \"FactHour\", \"Review\", \"Weekly\", \"Sensitivity\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "dimdate.weekday_iso": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "DimDate",
+                    "ConceptualProperty": "weekday_iso"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "ISO day": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "dimproduct.management_group_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "DimProduct",
+                    "ConceptualProperty": "management_group_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Group": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.affected_day_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Affected Day Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Affected": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.daily_mean_norm": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Daily Mean Norm"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Mean 24h": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.full_window_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Full Window Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Full 16h": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.observed_sales_norm": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Observed Sales Norm"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Sales 24h": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.pair_days": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Pair Days"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Pair-days": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.price_band": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "price_band"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Price": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.stockout_hour_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Stockout Hour Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Flagged": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "factdaily.window_sales_norm": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "FactDaily",
+                    "ConceptualProperty": "Window Sales Norm"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Sales 16h": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.current_h": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "current_h"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Now": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.delta_h": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "delta_h"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Change": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.full_days": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "full_days"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Full": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.heatmap": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "heatmap"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Two weeks": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.prior_h": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "prior_h"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prior": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.product_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "product_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "SKU": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.review_step": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "review_step"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Review": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "review.store_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Review",
+                    "ConceptualProperty": "store_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Store": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "HistoricalFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\StockWise\\Historical\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "284c9a36-9987-4168-9f00-421a8b8a1422"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ce8b5a0c-29d2-53c8-b23f-435a20fdafae",
+        "fromColumn": "city_id",
+        "fromTable": "DimStore",
+        "toColumn": "city_id",
+        "toTable": "DimCity"
+      },
+      {
+        "name": "3b3a413d-1757-5f9d-b5b9-991a3c95532d",
+        "fromColumn": "city_id",
+        "fromTable": "FactHour",
+        "toColumn": "city_id",
+        "toTable": "DimCity"
+      },
+      {
+        "name": "6456d8b4-3bea-5404-a3ff-d1066d1b6dad",
+        "fromColumn": "day_key",
+        "fromTable": "FactDaily",
+        "toColumn": "day_key",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "f6d014c0-3be3-57c4-b004-396eadeff9c5",
+        "fromColumn": "day_key",
+        "fromTable": "FactHour",
+        "toColumn": "day_key",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "7a2ee400-20f6-5754-9876-a5d3ef7e2b7c",
+        "fromColumn": "store_id",
+        "fromTable": "FactDaily",
+        "toColumn": "store_id",
+        "toTable": "DimStore"
+      },
+      {
+        "name": "f428c783-4c78-511f-84a7-e51465010109",
+        "fromColumn": "store_id",
+        "fromTable": "Weekly",
+        "toColumn": "store_id",
+        "toTable": "DimStore"
+      },
+      {
+        "name": "4bd9838e-52ab-5037-badd-374884d8811c",
+        "fromColumn": "store_id",
+        "fromTable": "Review",
+        "toColumn": "store_id",
+        "toTable": "DimStore"
+      },
+      {
+        "name": "09570afc-13d2-5a8d-8750-3659e39951c3",
+        "fromColumn": "product_id",
+        "fromTable": "FactDaily",
+        "toColumn": "product_id",
+        "toTable": "DimProduct"
+      },
+      {
+        "name": "522312a7-41dd-53b7-ad88-1410e1c71651",
+        "fromColumn": "product_id",
+        "fromTable": "Weekly",
+        "toColumn": "product_id",
+        "toTable": "DimProduct"
+      },
+      {
+        "name": "35bac135-4c04-5e06-974a-519b1f4120f6",
+        "fromColumn": "product_id",
+        "fromTable": "Review",
+        "toColumn": "product_id",
+        "toTable": "DimProduct"
+      }
+    ],
+    "sourceQueryCulture": "en-GB",
+    "tables": [
+      {
+        "name": "DimCity",
+        "columns": [
+          {
+            "name": "city_id",
+            "dataType": "int64",
+            "lineageTag": "de39d531-0882-4679-82c1-892730032a93",
+            "sourceColumn": "city_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "49cf9fb6-6d2d-4a51-b91a-85666838ac31",
+        "partitions": [
+          {
+            "name": "DimCity",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.Distinct(Table.SelectColumns(Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\stores.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{\"store_id\",Int64.Type},{\"city_id\",Int64.Type}},\"en-US\"),{\"city_id\"}))",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "day_key",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "645c47dc-8964-40b1-bdd7-84eaf825b863",
+            "sourceColumn": "day_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday_iso",
+            "dataType": "int64",
+            "lineageTag": "ccbeeed5-2ee2-4df3-91e9-d8016f26fcf0",
+            "sourceColumn": "weekday_iso",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "3f4bde0b-03e1-446b-8205-dfa7e1e6a238",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0577764b-4d09-4355-8ded-064cdd4e2365",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\calendar.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{\"day_key\",type date},{\"weekday_iso\",Int64.Type},{\"week_start\",type date}},\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStore",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "int64",
+            "lineageTag": "98e98c00-f0fc-4819-8918-4de2d450a353",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city_id",
+            "dataType": "int64",
+            "lineageTag": "227af517-cfd3-4f6a-9501-1fa06a6c0783",
+            "sourceColumn": "city_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ad21c057-0b49-46cf-8b72-a8f5893dc6c5",
+        "partitions": [
+          {
+            "name": "DimStore",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\stores.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{\"store_id\",Int64.Type},{\"city_id\",Int64.Type}},\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "lineageTag": "39212112-9aec-4a1f-8c19-0262e02467e5",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "management_group_id",
+            "dataType": "int64",
+            "lineageTag": "81381cbc-21a9-4c86-8e84-a6603aff8533",
+            "sourceColumn": "management_group_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_category_id",
+            "dataType": "int64",
+            "lineageTag": "f27fbc5b-cd57-4f30-874c-dd9194f3ebf8",
+            "sourceColumn": "first_category_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "second_category_id",
+            "dataType": "int64",
+            "lineageTag": "2bcab292-99f8-45e8-8fba-bda8418be711",
+            "sourceColumn": "second_category_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "third_category_id",
+            "dataType": "int64",
+            "lineageTag": "238963a3-b87d-4ee5-b651-35f80bce1b5e",
+            "sourceColumn": "third_category_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d0a805d7-95c6-4ec2-a3e9-c7e5a9e5c0e1",
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\products.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),List.Transform({\"product_id\",\"management_group_id\",\"first_category_id\",\"second_category_id\",\"third_category_id\"},each {_,Int64.Type}),\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactDaily",
+        "columns": [
+          {
+            "name": "day_key",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "6cb3046f-2e8a-4802-85bf-87b4d5731082",
+            "sourceColumn": "day_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_id",
+            "dataType": "int64",
+            "lineageTag": "38edea3d-0d23-47ee-9447-8d037e556cea",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "lineageTag": "63b1ba72-b662-412f-951f-241f75f63c07",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales_norm",
+            "dataType": "double",
+            "lineageTag": "84b19cca-403c-4846-b052-6cbe9d6b5879",
+            "sourceColumn": "sales_norm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "window_sales_norm",
+            "dataType": "double",
+            "lineageTag": "9a3bc9f2-aa27-47b2-963b-f9cc50ac3803",
+            "sourceColumn": "window_sales_norm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flagged",
+            "dataType": "int64",
+            "lineageTag": "746948ce-c99d-49a0-b4cc-47e47a31e793",
+            "sourceColumn": "flagged",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "affected",
+            "dataType": "int64",
+            "lineageTag": "0afcaa02-a10e-4b0e-b2e6-96e9e099c41b",
+            "sourceColumn": "affected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_window",
+            "dataType": "int64",
+            "lineageTag": "65bf108b-3da7-4106-8908-3ef19c40e29b",
+            "sourceColumn": "full_window",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zero_days",
+            "dataType": "int64",
+            "lineageTag": "c013c7f9-e2a4-411b-80c9-0e88d8142ee4",
+            "sourceColumn": "zero_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_band",
+            "dataType": "string",
+            "lineageTag": "115d58a2-aaeb-4da0-8677-af3bc706a873",
+            "sourceColumn": "price_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holiday_flag",
+            "dataType": "int64",
+            "lineageTag": "b377262c-2f64-4ba1-8647-ee6871a8ad36",
+            "sourceColumn": "holiday_flag",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "activity_flag",
+            "dataType": "int64",
+            "lineageTag": "950a30bc-f455-4765-ad39-91af8f9a5424",
+            "sourceColumn": "activity_flag",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rain_flag",
+            "dataType": "int64",
+            "lineageTag": "9c1f8d62-bdcf-401b-b849-944f0a558882",
+            "sourceColumn": "rain_flag",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_temperature",
+            "dataType": "double",
+            "lineageTag": "c69552e6-67d9-4eaf-8574-a015b18ae16a",
+            "sourceColumn": "avg_temperature",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "32728d9e-1f58-4f08-870d-7bf6df8ec01a",
+        "measures": [
+          {
+            "name": "Pair Days",
+            "expression": "COUNTROWS ( FactDaily )",
+            "formatString": "#,0",
+            "lineageTag": "d61206d1-c038-48ac-96b3-d54df3e3cf94"
+          },
+          {
+            "name": "Monitored Hours",
+            "expression": "16 * [Pair Days]",
+            "formatString": "#,0",
+            "lineageTag": "3ab187d3-7041-4842-ad82-51c75b9bfd41"
+          },
+          {
+            "name": "Flagged Hours",
+            "expression": "SUM ( FactDaily[flagged] )",
+            "formatString": "#,0",
+            "lineageTag": "15700778-40f2-4e7a-b10e-4cc3730a0d6a"
+          },
+          {
+            "name": "Stockout Hour Share",
+            "expression": "DIVIDE ( [Flagged Hours], [Monitored Hours] )",
+            "formatString": "0.00%",
+            "lineageTag": "c2e14a66-bf8a-4bfa-8eb7-1fbb1f2a23ee"
+          },
+          {
+            "name": "Affected Days",
+            "expression": "SUM ( FactDaily[affected] )",
+            "formatString": "#,0",
+            "lineageTag": "f30bcc5e-bbf0-4bd0-ac4d-f8ac12d322d1"
+          },
+          {
+            "name": "Affected Day Share",
+            "expression": "DIVIDE ( [Affected Days], [Pair Days] )",
+            "formatString": "0.00%",
+            "lineageTag": "43fddb2d-6b2a-4bcc-8846-bcf51d6810ad"
+          },
+          {
+            "name": "Full Window Share",
+            "expression": "DIVIDE ( SUM ( FactDaily[full_window] ), [Pair Days] )",
+            "formatString": "0.00%",
+            "lineageTag": "bf0d810c-3ea2-40db-b017-030b9822b73f"
+          },
+          {
+            "name": "Observed Sales Norm",
+            "expression": "SUM ( FactDaily[sales_norm] )",
+            "formatString": "#,0.000",
+            "lineageTag": "11306a84-6728-4e2a-a03b-d62f65be5b89"
+          },
+          {
+            "name": "Daily Mean Norm",
+            "expression": "DIVIDE ( [Observed Sales Norm], [Pair Days] )",
+            "formatString": "#,0.000",
+            "lineageTag": "5b1cd621-dc63-4649-a72e-216aaea7b7e1"
+          },
+          {
+            "name": "Window Sales Norm",
+            "expression": "SUM ( FactDaily[window_sales_norm] )",
+            "formatString": "#,0.000",
+            "lineageTag": "4fa2602b-d704-4002-9edc-947201ceca28"
+          },
+          {
+            "name": "Zero Days",
+            "expression": "SUM ( FactDaily[zero_days] )",
+            "formatString": "#,0",
+            "lineageTag": "01cf54b0-47b6-432f-b1e6-1e8822285cda"
+          },
+          {
+            "name": "Zero With Flags",
+            "expression": "CALCULATE ( [Zero Days], KEEPFILTERS ( FactDaily[affected] = 1 ) )",
+            "formatString": "#,0",
+            "lineageTag": "f720bb44-921d-49a5-9f46-dd671b8b9f55"
+          },
+          {
+            "name": "Flag Share Among Zeros",
+            "expression": "DIVIDE ( [Zero With Flags], [Zero Days] )",
+            "formatString": "0.00%",
+            "lineageTag": "93b161bf-d0fc-4c3e-b285-5e9c58783773"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactDaily",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Parquet.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\FactDaily.parquet\")),",
+                "        {{\"day_key\",type date},{\"sales_norm\",type number},{\"window_sales_norm\",type number},{\"flagged\",Int64.Type},",
+                "        {\"affected\",Int64.Type},{\"full_window\",Int64.Type},{\"zero_days\",Int64.Type},{\"product_id\",Int64.Type},{\"store_id\",Int64.Type}},\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactHour",
+        "columns": [
+          {
+            "name": "city_id",
+            "dataType": "int64",
+            "lineageTag": "a20d3a43-bca9-4185-940a-e26e53acc46d",
+            "sourceColumn": "city_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_key",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "be8c2d5a-5ef5-4025-9ddd-a19d942aec7e",
+            "sourceColumn": "day_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_start",
+            "dataType": "int64",
+            "lineageTag": "c1a7bb86-b871-429e-913b-bc042d7fcd8e",
+            "sourceColumn": "hour_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n",
+            "dataType": "int64",
+            "lineageTag": "6fddf084-0386-4203-a467-3a1979f29fed",
+            "sourceColumn": "n",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flagged",
+            "dataType": "int64",
+            "lineageTag": "b5385651-df2f-41c9-9f23-ea1835971d05",
+            "sourceColumn": "flagged",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mixed_slots",
+            "dataType": "int64",
+            "lineageTag": "2c499163-7090-479e-8691-484ed0b04040",
+            "sourceColumn": "mixed_slots",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales_norm",
+            "dataType": "double",
+            "lineageTag": "b24f5cbb-122c-4a69-a110-5a78c11d3d66",
+            "sourceColumn": "sales_norm",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "df1f7a62-e6bc-4abf-bcc8-28b157d2a5c6",
+        "measures": [
+          {
+            "name": "Hourly Share",
+            "expression": "DIVIDE ( SUM ( FactHour[flagged] ), SUM ( FactHour[n] ) )",
+            "formatString": "0.00%",
+            "lineageTag": "8d971d09-2771-473e-8bc4-00d1a50a88b5"
+          },
+          {
+            "name": "Mixed Hours",
+            "expression": "SUM ( FactHour[mixed_slots] )",
+            "formatString": "#,0",
+            "lineageTag": "fb4134e1-4b71-46b0-8c8c-63b99ebb5de2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactHour",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\city_hour.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{\"city_id\",Int64.Type},{\"day_key\", type date},{\"hour_start\",Int64.Type},{\"n\",Int64.Type},",
+                "        {\"flagged\",Int64.Type},{\"mixed_slots\",Int64.Type},{\"sales_norm\",type number}},\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Review",
+        "columns": [
+          {
+            "name": "city_id",
+            "dataType": "int64",
+            "lineageTag": "2fc421ae-abe2-4f95-86eb-a907fe5227aa",
+            "sourceColumn": "city_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_id",
+            "dataType": "int64",
+            "lineageTag": "c7c3bebd-0a71-4283-823a-5579840f6525",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "lineageTag": "654b2856-94e0-4eb7-85a4-1302efba118e",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "as_of",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "34c4dfc3-c597-4416-8323-cab38e4e0084",
+            "sourceColumn": "as_of",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_h",
+            "dataType": "int64",
+            "lineageTag": "588a6d6e-9573-4e54-8eda-98b0f4e7b446",
+            "sourceColumn": "current_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_h",
+            "dataType": "int64",
+            "lineageTag": "00c894c8-b3d4-43f2-9ba1-6bfa6e41fd7f",
+            "sourceColumn": "prior_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "affected_days",
+            "dataType": "int64",
+            "lineageTag": "c8918eb8-acf2-41fe-a24a-963f8c6434cd",
+            "sourceColumn": "affected_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_days",
+            "dataType": "int64",
+            "lineageTag": "122422f2-2488-4bea-80f6-3c3edb5e4533",
+            "sourceColumn": "full_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_clear_28",
+            "dataType": "int64",
+            "lineageTag": "b918205d-cbb2-4fc4-8373-128c87135fb0",
+            "sourceColumn": "active_clear_28",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recent_sales_norm",
+            "dataType": "double",
+            "lineageTag": "4989d2f7-3c62-4a3c-ac0a-f0caa6d00242",
+            "sourceColumn": "recent_sales_norm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "trace_14",
+            "dataType": "string",
+            "lineageTag": "8d3800b3-ba1e-4d83-999e-ad56fb5176ec",
+            "sourceColumn": "trace_14",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku_stores",
+            "dataType": "int64",
+            "lineageTag": "1f0c59f0-d1b7-453b-9425-7899af3da165",
+            "sourceColumn": "sku_stores",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku_stores_full",
+            "dataType": "int64",
+            "lineageTag": "7306011b-73d3-4fc4-9ba4-9ce5a88b685b",
+            "sourceColumn": "sku_stores_full",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delta_h",
+            "dataType": "int64",
+            "lineageTag": "323a9207-52e2-4baa-b91b-254dbdad2c1c",
+            "sourceColumn": "delta_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_step",
+            "dataType": "string",
+            "lineageTag": "560c3742-b6ad-4e6b-9b84-2bdfa2afafc5",
+            "sourceColumn": "review_step",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "heatmap",
+            "dataType": "string",
+            "expression": "VAR series = SUBSTITUTE(Review[trace_14], \",\", \"|\") RETURN CONCATENATEX(GENERATESERIES(1,14), VAR h = PATHITEM(series,[Value],INTEGER) RETURN IF([Value]=8,\"  |  \",\"\") & SWITCH(TRUE(), h=0,\"·\", h<5,\"░\", h<9,\"▒\", h<16,\"▓\",\"█\"), \"\", [Value], ASC)",
+            "lineageTag": "7911a068-4c42-42d4-b9fb-449adfb46f42",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "4d124d67-e1ed-4eb2-9c7d-f9b0e4d2570a",
+        "measures": [
+          {
+            "name": "Shortlisted Cases",
+            "expression": "COUNTROWS ( Review )",
+            "formatString": "#,0",
+            "lineageTag": "9958d175-74b6-4acd-80d8-235f866aa880"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Review",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\review.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{\"city_id\",Int64.Type},{\"store_id\",Int64.Type},{\"product_id\",Int64.Type},{\"as_of\",type date},",
+                "        {\"prior_h\",Int64.Type},{\"current_h\",Int64.Type},{\"delta_h\",Int64.Type},{\"affected_days\",Int64.Type},{\"full_days\",Int64.Type},",
+                "        {\"active_clear_28\",Int64.Type},{\"recent_sales_norm\",type number},{\"sku_stores\",Int64.Type},{\"sku_stores_full\",Int64.Type}},\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Weekly",
+        "columns": [
+          {
+            "name": "city_id",
+            "dataType": "int64",
+            "lineageTag": "32ae42dc-1164-4792-af1d-13b9acbbf356",
+            "sourceColumn": "city_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_id",
+            "dataType": "int64",
+            "lineageTag": "267754c3-e339-4fd5-9a65-41c60be27bc5",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "lineageTag": "ca434453-6524-42dd-93e6-3c612882d681",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "as_of",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "06ecd1da-1bdd-4f5d-bd3c-a05c17bd0751",
+            "sourceColumn": "as_of",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "history_start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "1e71bc43-f573-4cfb-8663-ade0e785ee76",
+            "sourceColumn": "history_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "e9bd0cef-8466-49d4-887e-379d6b0c2fe9",
+            "sourceColumn": "prior_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "6e909b93-6c02-428c-981f-273ef372149f",
+            "sourceColumn": "current_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_h",
+            "dataType": "int64",
+            "lineageTag": "c50f9eb8-2f25-4073-b71c-5372ce6a8f5b",
+            "sourceColumn": "prior_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_h",
+            "dataType": "int64",
+            "lineageTag": "0e82ee7e-9ec9-4562-95c6-3e973ffce7ef",
+            "sourceColumn": "current_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "affected_days",
+            "dataType": "int64",
+            "lineageTag": "6a89c4ff-1ee3-4eca-a06a-e2f7e07e41f7",
+            "sourceColumn": "affected_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_days",
+            "dataType": "int64",
+            "lineageTag": "6197f1c8-4bc1-483f-baa2-d1651ff96656",
+            "sourceColumn": "full_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_clear_28",
+            "dataType": "int64",
+            "lineageTag": "d55d123b-26ec-4319-8efa-397b16e83d66",
+            "sourceColumn": "active_clear_28",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_high_days",
+            "dataType": "int64",
+            "lineageTag": "51496851-0905-4435-8d65-7442017a578f",
+            "sourceColumn": "prior_high_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_high_days",
+            "dataType": "int64",
+            "lineageTag": "1317fd5a-fb1d-40e9-90fc-ec8141f7b48d",
+            "sourceColumn": "current_high_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_sales_norm",
+            "dataType": "double",
+            "lineageTag": "4dae0a14-fc90-4637-a243-d66232c9d0c9",
+            "sourceColumn": "prior_sales_norm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recent_sales_norm",
+            "dataType": "double",
+            "lineageTag": "f23dc2c6-f41e-4505-90db-3c76b125a44a",
+            "sourceColumn": "recent_sales_norm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "trace_14",
+            "dataType": "string",
+            "lineageTag": "1e87d67e-fc9c-4fb3-a5a2-eb9d49187a15",
+            "sourceColumn": "trace_14",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delta_h",
+            "dataType": "int64",
+            "lineageTag": "5c9ab751-20cb-42d9-9b1a-3e03f1a14822",
+            "sourceColumn": "delta_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rising",
+            "dataType": "boolean",
+            "lineageTag": "1b397ec4-f289-42e5-99bc-d0e19e25ab4e",
+            "sourceColumn": "rising",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "persistent",
+            "dataType": "boolean",
+            "lineageTag": "737e96c2-f48e-4cf6-be6b-21b1a678214c",
+            "sourceColumn": "persistent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "listing_check",
+            "dataType": "boolean",
+            "lineageTag": "f273921c-9c27-46d6-9b2e-f3ee4e28dd0b",
+            "sourceColumn": "listing_check",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku_stores",
+            "dataType": "int64",
+            "lineageTag": "889e732a-46f1-4593-9802-9b4b9045923b",
+            "sourceColumn": "sku_stores",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku_stores_full",
+            "dataType": "int64",
+            "lineageTag": "de920ae2-f5cc-44b9-83b1-c83d45b52d1c",
+            "sourceColumn": "sku_stores_full",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "both_rules",
+            "dataType": "boolean",
+            "lineageTag": "f5f65c65-837b-4fb2-be69-3aa6d18f4bda",
+            "sourceColumn": "both_rules",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "any_alert",
+            "dataType": "boolean",
+            "lineageTag": "5fe6fe03-ef5f-4295-87f7-c3c45679cc51",
+            "sourceColumn": "any_alert",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shortlisted",
+            "dataType": "boolean",
+            "lineageTag": "1796aac9-fbb7-411f-a73f-678f3d6a7391",
+            "sourceColumn": "shortlisted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_revision",
+            "dataType": "string",
+            "lineageTag": "6a73e4a9-eac0-414b-ad37-b05c0fa7116b",
+            "sourceColumn": "source_revision",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "cebbb91c-b990-4483-a4ed-88b7f207efbf",
+        "measures": [
+          {
+            "name": "Rising Pairs",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Weekly ), KEEPFILTERS ( Weekly[rising] = TRUE() ) ), 0 )",
+            "formatString": "#,0",
+            "lineageTag": "289cf4d7-13d5-4583-a3b1-6ec564be200c"
+          },
+          {
+            "name": "Persistent Pairs",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Weekly ), KEEPFILTERS ( Weekly[persistent] = TRUE() ) ), 0 )",
+            "formatString": "#,0",
+            "lineageTag": "dbbb602a-81f9-4da0-a8bd-b8a39ba1315d"
+          },
+          {
+            "name": "Both Rules",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Weekly ), KEEPFILTERS ( Weekly[both_rules] = TRUE() ) ), 0 )",
+            "formatString": "#,0",
+            "lineageTag": "b23e74a3-02c0-4c62-b358-7f1da7f77fcc"
+          },
+          {
+            "name": "Unique Alerts",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Weekly ), KEEPFILTERS ( Weekly[any_alert] = TRUE() ) ), 0 )",
+            "formatString": "#,0",
+            "lineageTag": "cb3758bd-2d32-4c6f-bd00-85088b563a49"
+          },
+          {
+            "name": "Weekly Shortlist",
+            "expression": "COALESCE ( CALCULATE ( COUNTROWS ( Weekly ), KEEPFILTERS ( Weekly[shortlisted] = TRUE() ) ), 0 )",
+            "formatString": "#,0",
+            "lineageTag": "0436a66b-839a-4eaa-8c86-1c9a4b201afd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weekly",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\weekly.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]), List.Combine({",
+                "        List.Transform({\"city_id\",\"store_id\",\"product_id\",\"prior_h\",\"current_h\",\"affected_days\",\"full_days\",",
+                "            \"active_clear_28\",\"prior_high_days\",\"current_high_days\",\"delta_h\",\"sku_stores\",\"sku_stores_full\"}, each {_,Int64.Type}),",
+                "        List.Transform({\"as_of\",\"history_start\",\"prior_start\",\"current_start\"}, each {_,type date}),",
+                "        List.Transform({\"rising\",\"persistent\",\"both_rules\",\"any_alert\",\"listing_check\",\"shortlisted\"}, each {_,type logical}),",
+                "        {{\"prior_sales_norm\",type number},{\"recent_sales_norm\",type number},{\"trace_14\",type text},{\"source_revision\",type text}}",
+                "    }),\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sensitivity",
+        "columns": [
+          {
+            "name": "as_of",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "f72e948b-9386-4001-be37-0252694f5861",
+            "sourceColumn": "as_of",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "scope_id",
+            "dataType": "int64",
+            "lineageTag": "1f4bceab-f8c2-4914-a1d6-94ba1c888347",
+            "sourceColumn": "scope_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "min_days",
+            "dataType": "int64",
+            "lineageTag": "0aa33265-e46f-4a70-85ae-a7b7df5509b7",
+            "sourceColumn": "min_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "extra_h",
+            "dataType": "int64",
+            "lineageTag": "83a8e5aa-d494-4e88-bc77-bfaaba8ea4b8",
+            "sourceColumn": "extra_h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "min_active",
+            "dataType": "int64",
+            "lineageTag": "d185178d-4807-4f3e-853c-89d8fde35dd5",
+            "sourceColumn": "min_active",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "support",
+            "dataType": "int64",
+            "lineageTag": "9aedf8ed-7b5d-4c93-acf3-514854e15313",
+            "sourceColumn": "support",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rising_count",
+            "dataType": "int64",
+            "lineageTag": "8b8de5e9-28ef-4762-b638-a08b3b54eb87",
+            "sourceColumn": "rising_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "persistent_count",
+            "dataType": "int64",
+            "lineageTag": "5781fe79-2252-4962-b6ce-b6c1dd3ad2c0",
+            "sourceColumn": "persistent_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "overlap_count",
+            "dataType": "int64",
+            "lineageTag": "5a446147-ef8b-49af-8c3a-ef57a4a50f20",
+            "sourceColumn": "overlap_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distinct_alerts",
+            "dataType": "int64",
+            "lineageTag": "73c8b034-7ba6-4faf-8285-ad2b110edc42",
+            "sourceColumn": "distinct_alerts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "top_count",
+            "dataType": "int64",
+            "lineageTag": "cabe2e77-5c30-4140-aeff-31ae83beead8",
+            "sourceColumn": "top_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reference_count",
+            "dataType": "int64",
+            "lineageTag": "ce94ddb4-096a-44c2-8c55-07601263c39d",
+            "sourceColumn": "reference_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "top_intersection",
+            "dataType": "int64",
+            "lineageTag": "0b3556e5-3cf8-4b71-ba81-111439f4a414",
+            "sourceColumn": "top_intersection",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "top_union",
+            "dataType": "int64",
+            "lineageTag": "074a8024-8227-4ab5-83af-d3c64d2f9366",
+            "sourceColumn": "top_union",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jaccard",
+            "dataType": "double",
+            "lineageTag": "8f718006-d947-4ee9-9fa2-5c11d87f0da7",
+            "sourceColumn": "jaccard",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "6e5c27d6-dc11-40c1-aed0-774513a78df8",
+        "measures": [
+          {
+            "name": "Grid Scope",
+            "expression": [
+              "SWITCH (",
+              "    TRUE(),",
+              "    ISFILTERED ( DimStore ) || ISFILTERED ( DimProduct ), BLANK(),",
+              "    NOT ISFILTERED ( DimCity[city_id] ), -1,",
+              "    SELECTEDVALUE ( DimCity[city_id] )",
+              ")"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "d6858723-578f-4af7-8917-1dffbf8e793f"
+          },
+          {
+            "name": "Grid Ready",
+            "expression": [
+              "NOT ISBLANK ( [Grid Scope] ) &&",
+              "HASONEVALUE ( Sensitivity[min_days] ) &&",
+              "HASONEVALUE ( Sensitivity[extra_h] ) &&",
+              "HASONEVALUE ( Sensitivity[as_of] )"
+            ],
+            "lineageTag": "57ad3771-7de7-4f81-afaa-9d19ddb94fa9"
+          },
+          {
+            "name": "Grid Rising",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[rising_count] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "7865d34a-4868-4e92-82b2-3263f3c33c35"
+          },
+          {
+            "name": "Grid Persistent",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[persistent_count] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "71f29aae-537c-484d-b8ae-1165646c6b31"
+          },
+          {
+            "name": "Grid Overlap",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[overlap_count] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "7a07e617-8e0a-4ba9-a0fd-1078518f1ba4"
+          },
+          {
+            "name": "Grid Unique",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[distinct_alerts] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "4fb8e077-ae56-4ec7-b512-e01221f8cd2a"
+          },
+          {
+            "name": "Grid Pairs",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[support] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "5feabfa8-6447-453a-aa25-8cb7cb9bec28"
+          },
+          {
+            "name": "Grid Shared",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[top_intersection] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "4794641e-2d82-408a-9a0e-d0a6853d0abc"
+          },
+          {
+            "name": "Grid Union",
+            "expression": [
+              "VAR ScopeId = [Grid Scope]",
+              "RETURN IF ( [Grid Ready], CALCULATE ( SELECTEDVALUE ( Sensitivity[top_union] ), Sensitivity[scope_id] = ScopeId ) )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "3c7544af-222c-49df-80fd-2513ceb4f331"
+          },
+          {
+            "name": "Grid Jaccard",
+            "expression": "DIVIDE ( [Grid Shared], [Grid Union] )",
+            "formatString": "0.00%",
+            "lineageTag": "89c60059-02c1-4387-9814-96f129f96b16"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sensitivity",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Imported = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(Text.TrimEnd(HistoricalFolder, {\"\\\",\"/\"}) & \"\\sensitivity.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]), List.Combine({",
+                "        List.Transform({\"scope_id\",\"min_days\",\"extra_h\",\"min_active\",\"support\",\"rising_count\",\"persistent_count\",",
+                "            \"overlap_count\",\"distinct_alerts\",\"top_count\",\"reference_count\",\"top_intersection\",\"top_union\"}, each {_,Int64.Type}),",
+                "        {{\"as_of\",type date},{\"jaccard\",type number}}",
+                "    }),\"en-US\")",
+                "in",
+                "    Imported"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

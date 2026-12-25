@@ -1,0 +1,22 @@
+{
+  "source": {
+    "source.lock.json": "5ee6ecfad62433fda0b97aa17e9bd40b1802bc2010b74d1deebf09efc6c25bc0",
+    "config/p4.json": "49ee5aa719218adf33c7337bcc7147769508ac030fb9507f287a5c581b27debf",
+    "config/protocol.json": "8617f5ab580a158c227d05461f85dd7fb603f7490c3de0b03e986de1dc3e0fa6",
+    "stockwise/p3.py": "dde2debb192f6bbb9dcb924eb6827a95aa5b857cfefb87d3394a0680631692a8",
+    "stockwise/p3_fit.py": "a24fee8a74349ead74f149748c73360932840040381b3e89dc992ed687c76b66",
+    "stockwise/p3_score.py": "bbfdb0b4560fdf8dddc2254d5af58f7a4fa6367f35cb1270159b60fb25c0c5ca",
+    "stockwise/inventory.py": "625667ebb5add98cebbca775f1f43eb7af51669c2bd2ff1be6923432532df600",
+    "stockwise/rehearsal.py": "05db481b607162b28d62eb6822c3dcd096db6b7ee8304e85482c709086b2f55b",
+    "stockwise/p4.py": "2f26622720a9802567fa28609233eb79e596c09e3f5b4504a39c5a0c5c47162b",
+    "tests/test_p4.py": "0c782e3de49aa8f0e45e79ad14956458e4ba7df6a723e1672c3ee4609d898315",
+    "stockwise/p4_export.py": "5035bbc08a7482bc9d1d590ec5cf5beb0ec952558d70356e92e8d4ba2885aead",
+    "stockwise/p4_check.py": "cee59c954fe900debfc63ba5c1ce9d0cdbb9b448e5109266f5dc9a92ba40d54e"
+  },
+  "prior": {
+    "build/p3/run/69_status.npy": "eeb6bac212dba39d631dba248ffc1d3a762cc9f3f607b2479923c5fc746ee1f3",
+    "build/p3/run/76_status.npy": "532307a49ec833fad08b917a493a1e80e84e79f2e74911d1847b763ff154e34a",
+    "build/p3/run/83_status.npy": "b10f769a5dea23a3aacfe1149a62208d30fe3adddc5a6581cdfe64a1f3f267b8",
+    "build/p3/run/panel.npz": "bee69463c2ccaecedda718849d863f3dccba60ddacafc4db6ec9c3f24ed10a4f"
+  }
+}

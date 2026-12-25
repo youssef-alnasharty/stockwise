@@ -1,0 +1,16 @@
+{
+  "name": "StockWise3",
+  "dataColors": [
+    "#00836B",
+    "#386AC3",
+    "#D18326",
+    "#6958AF",
+    "#51767D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142332",
+  "tableAccent": "#00836B",
+  "good": "#00836B",
+  "bad": "#B64033",
+  "neutral": "#BD7410"
+}

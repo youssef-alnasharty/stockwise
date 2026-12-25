@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StockWise · Availability review</title>
+  <style>
+    :root {
+      --bg: #f4f6f2;
+      --paper: #fff;
+      --ink: #143831;
+      --muted: #536e65;
+      --line: #dfe6df;
+      --green: #087761;
+      --warm: #c05628;
+      --deep: #0c3c33;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        14px/1.5 system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: var(--deep);
+      color: white;
+    }
+    .wrap {
+      width: min(1220px, 94%);
+      margin: auto;
+    }
+    .row,
+    .brand,
+    .switch,
+    .labels {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .row,
+    .labels {
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 21px;
+      letter-spacing: -0.8px;
+      font-weight: 700;
+      gap: 10px;
+    }
+    header .row {
+      height: 62px;
+    }
+    header small {
+      color: #cce7dd;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+    }
+    .headline {
+      margin: 26px 0 20px;
+      flex-wrap: wrap;
+    }
+    h1,
+    h2,
+    p,
+    h3 {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 33px);
+      letter-spacing: -1.3px;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.45px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    p,
+    .sub,
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    p {
+      margin-top: 5px;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 600;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    button:hover,
+    select:hover {
+      background: #edf6ef;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #d38d25;
+      outline-offset: 2px;
+    }
+    .switch {
+      padding: 3px;
+      gap: 2px;
+      background: #e4ebe5;
+      border-radius: 9px;
+    }
+    .switch button {
+      border: none;
+      padding: 7px 13px;
+      background: transparent;
+      font-size: 13px;
+    }
+    .switch [aria-pressed="true"] {
+      background: white;
+      box-shadow: 0 1px 4px #18352b1a;
+    }
+    .kpis,
+    .split,
+    .review {
+      display: grid;
+      gap: 14px;
+    }
+    .kpis {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    article,
+    .box {
+      background: var(--paper);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      padding: 20px;
+      min-width: 0;
+    }
+    article {
+      padding: 18px 20px;
+    }
+    article:first-child {
+      background: var(--deep);
+      color: white;
+      border-color: var(--deep);
+    }
+    article:first-child p {
+      color: #c7e7dc;
+    }
+    article strong {
+      display: block;
+      font-size: clamp(26px, 2.8vw, 36px);
+      line-height: 1.22;
+      letter-spacing: -1.2px;
+      margin-top: 7px;
+    }
+    article h3 {
+      font-weight: 600;
+    }
+    article p {
+      font-size: 12px;
+    }
+    .split {
+      margin-top: 14px;
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .tag {
+      color: var(--green);
+      background: #e5f4ed;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    .chart {
+      margin-top: 16px;
+      min-height: 170px;
+      position: relative;
+    }
+    .chart svg {
+      display: block;
+      overflow: visible;
+      width: 100%;
+      height: 186px;
+    }
+    svg text {
+      fill: var(--muted);
+      font-size: 11px;
+    }
+    svg .hit:hover,
+    svg .hit:focus {
+      fill: #0a3c3314;
+      outline: none;
+    }
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .foot b {
+      color: var(--green);
+    }
+    section {
+      margin-top: 28px;
+    }
+    .review {
+      grid-template-columns: 1.45fr 1fr;
+      margin-top: 12px;
+    }
+    .queue {
+      padding: 0;
+      overflow: hidden;
+    }
+    .case {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1.05fr 1fr;
+      align-items: center;
+      width: 100%;
+      gap: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 0;
+      text-align: left;
+      background: none;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .case span:nth-child(n + 3) {
+      text-align: right;
+    }
+    .case[aria-pressed="true"] {
+      background: #e9f5ee;
+      box-shadow: inset 4px 0 var(--green);
+    }
+    .case:focus-visible {
+      outline-offset: -3px;
+    }
+    .head {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      border: 0;
+    }
+    .delta {
+      color: #ab471f;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+    .trace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .trace > div {
+      display: flex;
+      align-items: end;
+      gap: 3px;
+      height: 66px;
+      border-bottom: 1px solid var(--line);
+    }
+    .trace i {
+      flex: 1;
+      position: relative;
+      font-style: normal;
+      min-height: 1px;
+      border-radius: 4px 4px 0 0;
+      background: #93b7aa;
+    }
+    .trace div + div i {
+      background: #d47749;
+    }
+    .trace small {
+      position: absolute;
+      bottom: 100%;
+      width: 100%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .labels {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: -8px;
+    }
+    .labels span {
+      flex: 1;
+      text-align: center;
+    }
+    #details p {
+      margin-top: 12px;
+    }
+    details {
+      margin: 16px 0;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    summary {
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    footer {
+      margin: 22px auto 25px;
+      font-size: 12px;
+    }
+    a {
+      color: var(--green);
+    }
+    .controls {
+      flex-wrap: wrap;
+    }
+    #show {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    @media (max-width: 940px) {
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .split,
+      .review {
+        grid-template-columns: 1fr;
+      }
+      .chart svg {
+        height: 184px;
+      }
+      .box.queue {
+        padding: 0;
+      }
+    }
+    @media (max-width: 560px) {
+      .wrap {
+        width: 93%;
+      }
+      .brand {
+        font-size: 19px;
+      }
+      header small {
+        font-size: 9px;
+        letter-spacing: 0.7px;
+      }
+      .headline {
+        margin: 18px 0 14px;
+      }
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      select {
+        max-width: 48%;
+        padding: 8px;
+      }
+      .switch button {
+        padding: 7px 10px;
+      }
+      .kpis,
+      .split,
+      .review {
+        gap: 9px;
+      }
+      article,
+      .box {
+        padding: 14px;
+      }
+      article h3 {
+        font-size: 12px;
+      }
+      article p {
+        font-size: 11px;
+      }
+      .case {
+        padding: 12px 10px;
+        font-size: 12px;
+      }
+      .case.head {
+        font-size: 10px;
+      }
+      .tag {
+        font-size: 10px;
+      }
+      .row {
+        gap: 7px;
+      }
+      #show {
+        white-space: nowrap;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      .chart {
+        margin-top: 12px;
+      }
+      section {
+        margin-top: 20px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      header,
+      article:first-child {
+        background: white;
+        color: var(--ink);
+      }
+      article:first-child p {
+        color: var(--muted);
+      }
+      article,
+      .box,
+      section {
+        break-inside: avoid;
+      }
+      .controls,
+      #show {
+        display: none;
+      }
+      .split,
+      .review {
+        grid-template-columns: 1fr 1fr;
+      }
+      .case {
+        font-size: 10px;
+        padding: 10px;
+      }
+      .chart {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap row">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#a7e5bb" d="M2 6h8v20H2zm10 6h8v14h-8z" />
+          <path fill="#ffb878" d="M22 2h8v24h-8z" /></svg
+        >StockWise
+      </div>
+      <small>HISTORICAL REVIEW &nbsp; / &nbsp; TRAIN</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row headline">
+      <div>
+        <h1>Stock availability</h1>
+        <p id="scope"></p>
+      </div>
+      <div class="row controls">
+        <select id="city" aria-label="City">
+          <option value="all">All cities</option>
+        </select>
+        <div class="switch" aria-label="Trailing history">
+          <button data-period="7">7D</button><button data-period="28">28D</button
+          ><button data-period="90">90D</button>
+        </div>
+      </div>
+    </div>
+    <div class="kpis" id="summary" aria-live="polite"></div>
+    <div class="split">
+      <div class="box">
+        <div class="row">
+          <h2>Daily stockout rate</h2>
+          <span class="tag">06–22</span>
+        </div>
+        <p>Share of store–SKU hours flagged each day</p>
+        <div class="chart" id="daily"></div>
+        <div class="foot" id="dayNote"></div>
+      </div>
+      <div class="box">
+        <div class="row">
+          <h2>When flags peak</h2>
+          <span class="tag">06–22</span>
+        </div>
+        <p>Flag rate by starting hour across selected days</p>
+        <div class="chart" id="hourly"></div>
+        <div class="foot" id="hourNote"></div>
+      </div>
+    </div>
+    <section>
+      <div class="row">
+        <div>
+          <div class="eyebrow">FIXED WEEK &nbsp; / &nbsp; 19–25 JUN 2024</div>
+          <h2>Which items need a check?</h2>
+        </div>
+        <button id="show">Show 10</button>
+      </div>
+      <p id="note"></p>
+      <div class="review">
+        <div class="box queue">
+          <div class="case head">
+            <span>STORE</span><span>SKU</span><span>PRIOR</span><span>LATEST</span
+            ><span>CHANGE</span>
+          </div>
+          <div id="cases"></div>
+        </div>
+        <div class="box" id="details" aria-live="polite"></div>
+      </div>
+    </section>
+    <details>
+      <summary>How to read these numbers and reproduce the shortlist</summary>
+      <p>
+        One observation is one store, one product and one date. Hours run from 06:00 up to 22:00,
+        excluding the hour starting at 22:00. An affected day has at least one flag. A full window
+        has 16. A flag can coexist with a sale. The average sales card uses the entire 24-hour day
+        and globally normalized quantities. It does not measure cash, physical units or unmet
+        demand.
+      </p>
+      <p>
+        The city filter applies throughout. The date buttons only change the cards and charts. The
+        review compares 19–25 June with 12–18 June, 112 monitored hours each. Eligible pairs have at
+        least 3 recent affected days, at least 16 additional flagged hours, and at least 4 prior
+        days with positive window sales and no window flags in the preceding 28 days. Sort by
+        change, then current hours, then ascending store and SKU. The top ten per city suffice for
+        the network top ten. Five or more full windows trigger a listing check. Thresholds are
+        illustrative. Verify with a person before any action.
+      </p>
+    </details>
+    <footer>
+      StockWise · Independent analysis of
+      <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K"
+        >FreshRetailNet-50K</a
+      >
+      by Dingdong-Inc · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+      Aggregated and ranked from the training split. Encoded identifiers.
+    </footer>
+  </main>
+  <script>
+    // Render inserts [city, ISO date, pair-days, flags, affected, full, 24h sales, 16 hourly counts] and queue rows.
+    const data = "__PAYLOAD__";
+    const el = (id) => document.getElementById(id),
+      fmt = (x) => x.toLocaleString("en-US"),
+      pct = (x) => (100 * x).toFixed(2) + "%",
+      hh = (h) => String(h).padStart(2, "0") + ":00";
+    const date = (s) =>
+      new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      });
+    let period = 90,
+      expanded = false,
+      selected = 0,
+      queue = [];
+    for (const id of [...new Set(data.days.map((x) => x[0]))])
+      el("city").add(new Option("City " + String(id).padStart(2, "0"), id));
+    function chart(id, values, labels, bars) {
+      const area = el(id),
+        w = area.clientWidth,
+        H = 186,
+        top = 10,
+        bot = 155,
+        l = 39,
+        r = w - 12,
+        n = values.length;
+      const ceiling = Math.max(0.1, Math.ceil(Math.max(...values) * 10 + 0.001) / 10),
+        step = (r - l) / (bars ? n : n - 1);
+      const X = (i) => l + step * (bars ? i + 0.5 : i),
+        Y = (v) => bot - (v / ceiling) * (bot - top);
+      let s =
+        '<svg width="100%" height="186" role="img" aria-label="' +
+        (bars ? "Hourly" : "Daily") +
+        ' stockout rates">';
+      for (let i = 0; i <= 4; i++) {
+        const y = Y((i * ceiling) / 4);
+        s +=
+          '<path stroke="#e3e9e4" d="M' +
+          l +
+          " " +
+          y +
+          " H" +
+          r +
+          '"/><text text-anchor="end" x="' +
+          (l - 6) +
+          '" y="' +
+          (y + 4) +
+          '">' +
+          parseFloat((i * ceiling * 25).toFixed(1)) +
+          "%</text>";
+      }
+      let high = values.indexOf(Math.max(...values));
+      if (!bars) {
+        let line = values.map((v, i) => X(i) + " " + Y(v)).join(" L");
+        s +=
+          '<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#169773" stop-opacity=".23"/><stop offset="100%" stop-color="#169773" stop-opacity=".01"/></linearGradient></defs><path fill="url(#fade)" d="M' +
+          line +
+          " L" +
+          r +
+          " " +
+          bot +
+          " L" +
+          l +
+          " " +
+          bot +
+          ' Z"/><path fill="none" stroke="#087761" stroke-width="2.3" stroke-linejoin="round" d="M' +
+          line +
+          '"/><circle r="4.5" fill="#c05628" stroke="white" stroke-width="1.5" cx="' +
+          X(high) +
+          '" cy="' +
+          Y(values[high]) +
+          '"/>';
+      }
+      let ticks = bars ? (w > 430 ? 16 : 6) : w > 440 ? 6 : 3;
+      const idx = new Set(
+        Array.from({ length: ticks }, (_, i) => Math.round(((n - 1) * i) / (ticks - 1))),
+      );
+      values.forEach((v, i) => {
+        if (bars)
+          s +=
+            '<rect x="' +
+            (X(i) - step * 0.37) +
+            '" y="' +
+            Y(v) +
+            '" rx="3" width="' +
+            step * 0.74 +
+            '" height="' +
+            (bot - Y(v)) +
+            '" fill="' +
+            (i === high ? "#c05628" : "#338671") +
+            '"/>';
+        if (idx.has(i))
+          s +=
+            '<text text-anchor="' +
+            (bars ? "middle" : i === 0 ? "start" : i === n - 1 ? "end" : "middle") +
+            '" x="' +
+            X(i) +
+            '" y="177">' +
+            (bars ? labels[i].slice(0, 2) : labels[i]) +
+            "</text>";
+        s +=
+          '<rect class="hit" data-i="' +
+          i +
+          '" aria-label="' +
+          labels[i] +
+          " " +
+          pct(v) +
+          '" x="' +
+          Math.max(l, X(i) - step / 2) +
+          '" y="0" width="' +
+          (bars || (i > 0 && i < n - 1) ? step : step / 2) +
+          '" height="' +
+          bot +
+          '" fill="transparent"/>';
+      });
+      area.innerHTML = s + '</svg><div class="tip" hidden></div>';
+      const tip = area.querySelector(".tip");
+      area.querySelectorAll(".hit").forEach(
+        (node) =>
+          (node.onpointerenter = () => {
+            let i = +node.dataset.i;
+            tip.textContent = labels[i] + " · " + pct(values[i]);
+            tip.hidden = false;
+            tip.style.left =
+              Math.max(0, Math.min(w - tip.offsetWidth, X(i) - tip.offsetWidth / 2)) + "px";
+            tip.style.top = Math.max(0, Y(values[i]) - 36) + "px";
+          }),
+      );
+      area.onpointerleave = () => (tip.hidden = true);
+      return high;
+    }
+    function overview() {
+      document
+        .querySelectorAll("[data-period]")
+        .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.period === period));
+      const city = el("city").value,
+        map = new Map();
+      for (const [c, d, n, f, a, m, s, h] of data.days) {
+        if (city !== "all" && +city !== c) continue;
+        if (!map.has(d)) map.set(d, { d, n: 0, f: 0, a: 0, m: 0, s: 0, h: Array(16).fill(0) });
+        const v = map.get(d);
+        v.n += n;
+        v.f += f;
+        v.a += a;
+        v.m += m;
+        v.s += s;
+        h.forEach((x, i) => (v.h[i] += x));
+      }
+      const days = [...map.values()].slice(-period),
+        sum = (k) => days.reduce((a, x) => a + x[k], 0),
+        N = sum("n");
+      el("scope").textContent =
+        date(days[0].d) +
+        " – " +
+        date(days.at(-1).d) +
+        " 2024  ·  " +
+        fmt(N / period) +
+        " store–SKU pairs";
+      el("summary").innerHTML = [
+        [
+          "Stockout hours",
+          pct(sum("f") / (16 * N)),
+          fmt(sum("f")) + " of " + fmt(16 * N) + " hours",
+        ],
+        ["Affected days", pct(sum("a") / N), fmt(sum("a")) + " of " + fmt(N) + " pair-days"],
+        ["Full windows", pct(sum("m") / N), fmt(sum("m")) + " days with all 16 flags"],
+        ["Avg. daily sales", (sum("s") / N).toFixed(3), "Normalized per pair · 24 hours"],
+      ]
+        .map(
+          ([k, v, n]) =>
+            "<article><h3>" + k + "</h3><strong>" + v + "</strong><p>" + n + "</p></article>",
+        )
+        .join("");
+      const rates = days.map((v) => v.f / (16 * v.n)),
+        hours = days[0].h.map((_, i) => days.reduce((a, x) => a + x.h[i], 0) / N);
+      const i = chart(
+          "daily",
+          rates,
+          days.map((x) => date(x.d)),
+          false,
+        ),
+        j = chart(
+          "hourly",
+          hours,
+          hours.map((_, i) => hh(i + 6)),
+          true,
+        ),
+        low = hours.indexOf(Math.min(...hours));
+      el("dayNote").innerHTML =
+        "Highest on <b>" + date(days[i].d) + " · " + pct(rates[i]) + "</b> of monitored hours.";
+      el("hourNote").innerHTML =
+        "Peak <b>" +
+        hh(j + 6) +
+        " · " +
+        pct(hours[j]) +
+        "</b> &nbsp; Low <b>" +
+        hh(low + 6) +
+        " · " +
+        pct(hours[low]) +
+        "</b>";
+    }
+    function review() {
+      const city = el("city").value;
+      queue = data.queue.filter((q) => city === "all" || q.city_id === city).slice(0, 10);
+      el("show").hidden = queue.length <= 5;
+      el("show").textContent = expanded ? "Show 5" : "Show " + queue.length;
+      el("note").textContent =
+        "Largest increases in flagged hours vs 12–18 Jun. Select a row for evidence. The city filter applies to this list.";
+      el("cases").innerHTML = queue
+        .slice(0, expanded ? 10 : 5)
+        .map(
+          (q, i) =>
+            '<button class="case" aria-pressed="' +
+            (i === selected) +
+            '" data-idx="' +
+            i +
+            '"><span>' +
+            q.store_id +
+            "</span><span>" +
+            q.product_id +
+            "</span><span>" +
+            q.prior_h +
+            "h</span><span>" +
+            q.current_h +
+            'h</span><span class="delta">+' +
+            q.delta_h +
+            "h</span></button>",
+        )
+        .join("");
+      el("cases")
+        .querySelectorAll("button")
+        .forEach(
+          (b) =>
+            (b.onclick = () => {
+              selected = +b.dataset.idx;
+              review();
+              el("cases").children[selected].focus({ preventScroll: true });
+            }),
+        );
+      const q = queue[selected];
+      if (!q) {
+        el("details").textContent = "No eligible cases for this city.";
+        return;
+      }
+      const trace = q.trace_14.split(","),
+        group = (xs) =>
+          "<div>" +
+          xs
+            .map((x) => '<i style="height:' + x * 3.25 + 'px"><small>' + x + "</small></i>")
+            .join("") +
+          "</div>";
+      el("details").innerHTML =
+        '<div class="eyebrow">CITY ' +
+        q.city_id +
+        " &nbsp; / &nbsp; STORE " +
+        q.store_id +
+        " &nbsp; / &nbsp; SKU " +
+        q.product_id +
+        "</div><h2>" +
+        q.review_step +
+        '</h2><div class="trace">' +
+        group(trace.slice(0, 7)) +
+        group(trace.slice(7)) +
+        '</div><div class="labels"><span>12–18 Jun · hours / day</span><span>19–25 Jun · hours / day</span></div><p><b>' +
+        q.sku_stores_full +
+        " of " +
+        q.sku_stores +
+        " sampled stores</b> for this SKU across all cities showed flags in all 112 hours this week.</p><p>" +
+        (+q.full_days >= 5
+          ? "Confirm the item is still listed and check the status feed before increasing orders."
+          : "Compare delivery timing with the pattern above and check shelf availability before changing orders.") +
+        "</p>";
+    }
+    document.querySelectorAll("[data-period]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          period = +b.dataset.period;
+          overview();
+        }),
+    );
+    el("city").onchange = () => {
+      selected = 0;
+      expanded = false;
+      overview();
+      review();
+    };
+    el("show").onclick = () => {
+      expanded = !expanded;
+      if (!expanded && selected >= 5) selected = 0;
+      review();
+    };
+    window.addEventListener("resize", overview);
+    overview();
+    review();
+  </script>
+</html>

@@ -1,0 +1,46 @@
+name: Verify StockWise
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements.lock
+      - run: python -m pip check
+      - run: python -c "import stockwise.pipeline, stockwise.warehouse, stockwise.p3, stockwise.inventory, lightgbm"
+      - run: python -m unittest discover -s tests
+      - run: python -m unittest stockwise.p3_checks
+      - run: python -m unittest discover -s RC2-Portfolio
+      - run: python tools/validate.py
+  frontend:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python adapter.py
+      - run: git diff --exit-code -- frontend/src/generated
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run check
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: python -m pip install -r requirements-browser.lock
+      - run: python -m playwright install chromium --only-shell
+      - run: python tests/static.py
+      - run: python tests/parity.py
+      - run: python tests/release.py

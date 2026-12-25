@@ -1,0 +1,14 @@
+{
+  "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "input_sha256": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+  "split": "train",
+  "cutoff": "2024-06-25",
+  "snapshot_sha256": "e194cf6af84aabcb0142eac89c9b7142cf85d5da2b6b04b2e9f58ef69aa026c6",
+  "pairs": 50000,
+  "rising": 8271,
+  "persistent": 350,
+  "overlap": 39,
+  "either": 8582,
+  "reference_shortlist": 173,
+  "rolling_pair_days": 1050000
+}

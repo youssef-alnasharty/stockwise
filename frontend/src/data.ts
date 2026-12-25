@@ -1,0 +1,10 @@
+import raw from "./generated/snapshot.json?raw";
+import { type Snapshot, decode, order } from "./domain";
+export const snapshot: Snapshot = JSON.parse(raw);
+export const pairs = snapshot.pairs.map(decode).sort(order);
+export const byId = new Map(pairs.map((p) => [p.id, p]));
+export const watch = pairs.filter((p) => p.short);
+export const alerts = pairs.filter((p) => p.rising || p.persistent);
+export const peers = (sku: number) => pairs.filter((p) => p.sku === sku);
+export const cities = [-1, ...Array.from({ length: 18 }, (_, i) => i)];
+export const leading = watch[0];

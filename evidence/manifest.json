@@ -1,0 +1,21 @@
+{
+  "dataset": "Dingdong-Inc/FreshRetailNet-50K",
+  "duckdb": "1.4.4",
+  "files": {
+    "StockWise.html": "691d1e8ae6777f7dbd1cd1da84a4a046554a8f40098fa4eebb3b1f4c6a0b9309",
+    "calendar.csv": "e5864c498ccf569f8453bb8cc3914833034aca7df709b014004bfd344d18aa22",
+    "categories.csv": "6301300dc72d8102e60603e5304362da132d0e2f159daeef420ab5ba30166b36",
+    "city_day.csv": "1b0a5b443a3bf738734e0aeef9aa4328aea98117bcf226f2d27d1bc95a7f9040",
+    "city_hour.csv": "cb5c2b09c08c39eb057b5dce82313f91babb541516ca9dee12e21b4d3217fd3f",
+    "context.csv": "bd25f6ef5b7e206123a7921d9c201e41d148db588a13bd45719f1dc4aa7b6526",
+    "products.csv": "bb3da65206d37181fba80b0bfce584606b2ab361c2c08d76adc2405b67c5cf10",
+    "quality.json": "dd66430074980131ea2840a234698f054a458050498876599246b0498bcf1803",
+    "review.csv": "9793cbdbe52abe65feecb623ae4e8f6948139706cfa6686e2ea45c6a993ffacd",
+    "store_summary.csv": "16e12a463a68cad058279345044689bee73d6f55bb6a18d2822600fc0fa218b2",
+    "stores.csv": "d2f1dcefa4401916df0d9883c20fc8c0d38b7c59145a6070b566990b09fdf215"
+  },
+  "input_sha256": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+  "python": "3.12",
+  "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "split": "train"
+}
